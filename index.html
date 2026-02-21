@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALCULO DE VALORES</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 50px; background-color: #f4f4f9; background-color: #333; color: #ccc;}
+        
+      
+        .estetica { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 180px; 
+            width: 100%;
+            max-width: 900px; 
+            margin-bottom: 30px;
+        
+        }
+
+        .reparo-loja{ 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr);
+            gap: 180px; 
+            width: 90%;
+            max-width: 10000px; 
+            margin-bottom: 50px;
+            
+        }
+
+        
+        ul { list-style: none; padding: 0; display: flex; justify-content: space-between; align-items: center; margin: 10px 0; }
+        
+        button { padding: 8px 15px; cursor: pointer; border: 1px solid #ddd; border-radius: 4px; transition: 0.2s; }
+        button:hover { background-color: #e2e2e2; }
+
+       
+        .acoes { display: flex; flex-direction: column; align-items: center; width: 100%; gap: 10px; padding-bottom: 10px; }
+        .btn-soma, .btn-desconto, .btn-limpar { width: 300px; font-weight: bold; padding: 15px; border: none; border-radius: 4px; }
+        
+        .btn-soma { background-color: #28a745; color: white; }
+        .btn-desconto { background-color: #007bff; color: white; }
+        .btn-limpar { background-color: #dc3545; color: white; }
+        
+        input { width: 50px; padding: 5px; margin: 0 10px; }
+        #resultado { margin-top: 20px; font-size: 1.5rem; font-weight: bold; color: #ccc; text-align: center; }
+        h3 { text-decoration: underline; text-align: center; margin-top: 0; }
+        #btn-chopp{ padding: 8px 21px; }
+        #btn-box{ padding: 8px 11px; }
+
+
+
+        footer{width: 100%;
+        background-color: #333; 
+        color: #fff;
+        text-align: center;
+        padding: 20px 0;
+        margin-top: 50px;
+        border-top: 4px solid #28a745; 
+        font-size: 0.9rem;}
+
+        footer h3 {
+        margin: 0;
+        text-decoration: none; 
+        font-weight: 300;
+        letter-spacing: 1px;
+        }
+
+        footer .destaque {
+        color: #28a745;
+        font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>CALCULADORA DE VALORES</h1>
+
+
+        <h2>ESTÉTICAS</h2>
+
+
+
+    <div class="estetica">
+
+        <div class="dianteiro">
+            <h3>DIANTEIRO</h3>
+            <ul>
+                <label>CAPÔ</label>
+                <button class="button-vlr" data-value="2000">+ R$2.000</button> 
+            </ul> 
+            <ul>
+                <label>AEROFOLIO</label>
+                <button class="button-vlr" data-value="3000">+ R$3.000</button> 
+            </ul> 
+            <ul>
+                <label>ESCAPAMENTO</label>
+                <button class="button-vlr" data-value="3000">+ R$3.000</button> 
+            </ul> 
+
+        </div>
+        
+
+
+
+
+
+        <div class="traseiro">
+        <h3>TRASEIRO</h3>
+        <ul>
+            <label>AEROFOLIO</label>
+            <button class="button-vlr" data-value="3000">+ R$3,000</button> 
+        </ul> 
+        <ul>
+            <label>PARACHOQUE</label>
+            <button class="button-vlr" data-value="3000">+ R$3,000</button> 
+        </ul> 
+        <ul>
+            <label>ESCAPAMENTO</label>
+            <button class="button-vlr" data-value="3000">+ R$3,000</button> 
+        </ul> 
+
+        </div>
+
+
+
+
+
+
+
+
+        <div class="cores">
+        <h3>CORES</h3>
+        <ul>
+            <label>PRIMARIA</label>
+            <button class="button-vlr" data-value="2100">+ R$2,100</button> 
+        </ul> 
+        <ul>
+            <label>SECUNDARIA</label>
+            <button class="button-vlr" data-value="1000">+ R$1,000</button> 
+        </ul> 
+        <ul>
+            <label>RODA</label>
+            <button class="button-vlr" data-value="1500">+ R$1,500</button> 
+        </ul> 
+        <ul>
+            <label>FUMAÇA</label>
+            <button class="button-vlr" data-value="1000">+ R$1,000</button> 
+        </ul> 
+        <ul>
+            <label>NEON</label>
+            <button class="button-vlr" data-value="3000">+ R$3,000</button> 
+        </ul> 
+        <ul>
+            <label>XENON</label>
+            <button class="button-vlr" data-value="3000">+ R$3,000</button> 
+        </ul> 
+
+        </div>
+
+
+
+
+
+        <div class="outras-esteticas">
+        <h3>OUTRAS ESTÉTICAS</h3>
+        <ul>
+            <label>INSUFILME</label>
+            <button class="button-vlr" data-value="2000">+ R$2,000</button> 
+        </ul> 
+        <ul>
+            <label>PLACA</label>
+            <button class="button-vlr" data-value="1000">+ R$1,000</button> 
+        </ul> 
+        <ul>
+            <label>RODAS</label>
+            <button class="button-vlr" data-value="5000">+ R$5,000</button> 
+        </ul> 
+        <ul>
+            <label>EXTERIOR</label>
+            <button class="button-vlr" data-value="2000">+ R$2,000</button> 
+        </ul> 
+        <ul>
+            <label>BUZINA</label>
+            <button class="button-vlr" data-value="1000">+ R$1,000</button> 
+        </ul>         
+        </div>
+
+
+    </div>
+
+    <div class="reparo-loja">
+        <div class="reparos">
+            <h3>REPAROS</h3>
+            <ul>
+                <label>REPARO INTERNO</label>
+                <button class="button-vlr" data-value="1500">+ R$1,500</button> 
+            </ul> 
+            <ul>
+                <label>REPARO EXTERNO</label>
+                <button class="button-vlr" data-value="2500">+ R$2,500</button> 
+            </ul> 
+        </div> 
+        
+
+
+        <div class="lojinha">
+            <h2>LOJINHA</h2>
+            <ul>
+                <label>CHAVE INGLESA</label>
+                <div>
+                    <input type="number" class="input-qtd" value="" min="1">
+                    <button class="button-vlr" data-value="1000">Adicionar R$ 1.000</button>
+                </div>
+            </ul>
+            <ul>
+                <label>PNEU</label>
+                <div>
+                    <input type="number" class="input-qtd" value="" min="1">
+                    <button class="button-vlr" data-value="1000">Adicionar R$ 1.000</button>
+                </div>
+            </ul>
+            <ul>
+                <label>KIT REPARO</label>
+                <div>
+                    <input type="number" class="input-qtd" value="" min="1">
+                    <button class="button-vlr" data-value="2000">Adicionar R$ 2.000</button>
+                </div>
+            </ul>
+            <ul>
+                <label>ELEVADOR HIDRAULICO</label>
+                <div>
+                    <input type="number" class="input-qtd" value="" min="1">
+                    <button class="button-vlr" data-value="2500">Adicionar R$ 2.500</button>
+                </div>
+            </ul>
+            <ul>
+                <label>CHOPP</label>
+                <div>
+                    <input  type="number" class="input-qtd" value="" min="1">
+                    <button id="btn-chopp" class="button-vlr" data-value="500">Adicionar R$ 500</button>
+                </div>
+            </ul>
+            <ul>
+                <label>CAIXA MISTERIOSA</label>
+                <div>
+                    <input type="number" class="input-qtd" value="" min="1">
+                    <button id="btn-box" class="button-vlr" data-value="20000">Adicionar R$ 20.000</button>
+                </div>
+            </ul>
+        </div>
+    
+
+    </div>
+
+    
+    
+    
+    
+    
+    
+
+    <button class="btn-soma" onclick="mostrarSoma()">CALCULAR TOTAL</button>
+    <button class="btn-desconto" onclick="aplicarDesconto()"> DESCONTO DA PM (10% - NÃO INCLUI CHOPP) </button>
+    <button class="btn-limpar" onclick="limpar()">Limpar</button>
+
+    <div id="resultado">Total: R$ 0,00</div>
+
+    <footer>
+        <h3>
+            Elaborado por: <span class="destaque">Chico Barbeiro</span> 
+            <br>
+            <small style="opacity: 0.7;">Passaporte para doações: 10990</small>
+        </h3>
+    </footer>
+
+    <script>
+        let acumulador = 0;
+        const display = document.getElementById('resultado');
+
+        const botoes = document.querySelectorAll('.button-vlr');
+
+        botoes.forEach(botao => {
+            botao.addEventListener('click', () => {
+                const valorBase = parseFloat(botao.getAttribute('data-value'));
+                const inputRelacionado = botao.parentElement.querySelector('.input-qtd');
+                
+                // Se o input estiver vazio, assume 1
+                const quantidade = (inputRelacionado && inputRelacionado.value !== "") ? parseFloat(inputRelacionado.value) : 1;
+
+                if (isNaN(quantidade) || quantidade < 0) {
+                    alert("Por favor, insira uma quantidade válida.");
+                    return;
+                }
+
+                const totalDaOperacao = valorBase * quantidade;
+                acumulador += totalDaOperacao;
+                
+                atualizarDisplay(`Total parcial: R$ ${acumulador.toLocaleString('pt-br')}`);
+                
+                if(inputRelacionado) inputRelacionado.value = ""; 
+            });
+        });
+
+        function aplicarDesconto() {
+            if (acumulador === 0) {
+                alert("O valor total está zerado!");
+                return;
+            }
+            // Multiplica por 0.9 (tira 10%)
+            acumulador = acumulador * 0.9;
+            atualizarDisplay(`Total com Desconto: R$ ${acumulador.toLocaleString('pt-br')}`, "green");
+        }
+
+        function mostrarSoma() {
+            atualizarDisplay(`Soma Final: R$ ${acumulador.toLocaleString('pt-br')}`, "green");
+        }
+
+        function limpar() {
+            acumulador = 0;
+            atualizarDisplay("Total: R$ 0,00");
+            document.querySelectorAll('.input-qtd').forEach(i => i.value = "");
+        }
+
+        // Função auxiliar para atualizar o texto na tela
+        function atualizarDisplay(texto, cor = "#ccc") {
+            display.innerHTML = `<span style="color: ${cor};">${texto}</span>`;
+        }
+    </script>
+</body>
+</html>
